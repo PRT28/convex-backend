@@ -1,0 +1,18 @@
+{
+  "name": "convex-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@langchain/community": "^0.3.50",
+    "express": "^5.1.0",
+    "langchain": "^0.3.30",
+    "mongoose": "^8.17.1"
+  }
+}
