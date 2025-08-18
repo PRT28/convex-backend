@@ -1,35 +1,21 @@
-// Import Express.js
-const express = require('express');
+import express from 'express';
+import cors from 'cors'
+import connectDB from './src/utils/db.js';
 
-// Create an Express app
 const app = express();
 
-// Middleware to parse JSON bodies
 app.use(express.json());
+app.use(cors());
 
-// Set port and verify_token
+
+connectDB();
+
+
 const port = process.env.PORT || 8085;
-const verifyToken = process.env.VERIFY_TOKEN;
 
-// Route for GET requests
-app.get('/', (req, res) => {
-  const { 'hub.mode': mode, 'hub.challenge': challenge, 'hub.verify_token': token } = req.query;
+import webhookRoutes from './src/routes/webhook.js';
 
-  if (mode === 'subscribe' && token === verifyToken) {
-    console.log('WEBHOOK VERIFIED');
-    res.status(200).send(challenge);
-  } else {
-    res.status(403).end();
-  }
-});
-
-// Route for POST requests
-app.post('/', (req, res) => {
-  const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
-  console.log(`\n\nWebhook received ${timestamp}\n`);
-  console.log(JSON.stringify(req.body, null, 2));
-  res.status(200).end();
-});
+app.use('/webhook', webhookRoutes);
 
 // Start the server
 app.listen(port, () => {
