@@ -8,7 +8,7 @@ const whatsappChatSending = (message, number) => {
     let data = JSON.stringify({
     "messaging_product": "whatsapp",
     "recipient_type": "individual",
-    "to": `91${number}`,
+    "to": number,
     "type": "text",
     "text": {
       "body": message
