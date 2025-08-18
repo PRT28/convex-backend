@@ -55,9 +55,9 @@ export const whatsappWebhook = async (req, res) => {
   console.log(JSON.stringify(req.body, null, 2));
   const body = req.body;
   try {
-    const phoneNum = data.entry[0].changes[0].value.metadata.display_phone_number;
-    const parsed = data.entry[0].changes[0].value.messages[0];
-    const contact = data.entry[0].changes[0].value.contacts[0];
+    const phoneNum = body.entry[0].changes[0].value.metadata.display_phone_number;
+    const parsed = body.entry[0].changes[0].value.messages[0];
+    const contact = body.entry[0].changes[0].value.contacts[0];
     const newWhatsappMessage = new Whatsapp({
         from: parsed.from,
         to: phoneNum,
