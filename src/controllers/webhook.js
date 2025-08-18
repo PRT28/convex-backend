@@ -63,7 +63,7 @@ export const whatsappWebhook = async (req, res) => {
         to: phoneNum,
         body: parsed.text.body,
         timestamp: parsed.timestamp,
-        name: contact.profile
+        name: contact.profile.name
     })
     await newWhatsappMessage.save()
             .then(async () => {
